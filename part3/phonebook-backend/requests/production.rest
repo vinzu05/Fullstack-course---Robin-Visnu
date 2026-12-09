@@ -1,0 +1,11 @@
+GET https://fullstack-course-robin-visnu.onrender.com/api/persons
+
+###
+
+POST https://fullstack-course-robin-visnu.onrender.com/api/persons
+Content-Type: application/json
+
+{
+  "name": "Test Person",
+  "number": "123456789"
+}
