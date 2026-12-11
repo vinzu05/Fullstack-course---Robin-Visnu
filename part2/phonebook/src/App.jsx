@@ -126,7 +126,10 @@ const App = () => {
                 person => person.id !== existingPerson.id
               ))
             } else {
-              showNotification('Failed to update phone number', 'error')
+              showNotification(
+                error.response?.data?.error || 'Failed to update phone number',
+                'error'
+              )
             }
           })
       }
@@ -147,6 +150,12 @@ const App = () => {
         setNewName('')
         setNewNumber('')
         showNotification(`Added ${returnedPerson.name}`)
+      })
+      .catch(error => {
+        showNotification(
+          error.response?.data?.error || 'Failed to add contact',
+          'error'
+        )
       })
   }
 
